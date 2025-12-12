@@ -1,0 +1,15 @@
+version: '3.8'
+services:
+  thingsboard:
+    image: thingsboard/tb-postgres
+    ports:
+      - "8081:9090"
+    environment:
+      TB_QUEUE_TYPE: in-memory
+    volumes:
+      - tb-data:/data
+      - tb-logs:/logs
+
+volumes:
+  tb-data:
+  tb-logs:
