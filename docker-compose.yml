@@ -2,25 +2,27 @@ version: '3.8'
 
 services:
   thingsboard:
-    image: thingsboard/tb-postgres:latest
+    image: thingsboard/tb:latest
     container_name: thingsboard
     restart: unless-stopped
 
-    network_mode: host
+    ports:
+      - "127.0.0.1:9090:9090"
+
+    env_file:
+      - .env
 
     environment:
       TB_QUEUE_TYPE: in-memory
 
-      SPRING_DATASOURCE_URL: jdbc:postgresql://localhost:5432/thingsboard
-      SPRING_DATASOURCE_USERNAME: postgres
-      SPRING_DATASOURCE_PASSWORD: postgres
+      SPRING_DATASOURCE_URL: jdbc:postgresql://${TB_DB_HOST}:${TB_DB_PORT}/${TB_DB_NAME}
+      SPRING_DATASOURCE_USERNAME: ${TB_DB_USER}
+      SPRING_DATASOURCE_PASSWORD: ${TB_DB_PASSWORD}
 
-      JAVA_OPTS: "-Xms256M -Xmx512M"
+      JAVA_OPTS: ${TB_JAVA_OPTS}
 
-    volumes:
-      - tb-data:/data
-      - tb-logs:/logs
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
 
 volumes:
-  tb-data:
   tb-logs:
